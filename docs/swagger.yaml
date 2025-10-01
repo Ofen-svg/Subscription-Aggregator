@@ -1,0 +1,102 @@
+openapi: 3.0.0
+info:
+  title: Subscription Aggregator API
+  version: 1.0.0
+paths:
+  /subscriptions:
+    post:
+      summary: Create subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionCreate'
+      responses:
+        '201':
+          description: created
+    get:
+      summary: List subscriptions
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+        - in: query
+          name: offset
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: ok
+  /subscriptions/{id}:
+    get:
+      summary: Get subscription
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ok
+    put:
+      summary: Update subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubscriptionCreate'
+      responses:
+        '204':
+          description: no content
+    delete:
+      summary: Delete subscription
+      responses:
+        '204':
+          description: no content
+  /subscriptions/sum:
+    get:
+      summary: Sum total price for period
+      parameters:
+        - in: query
+          name: start
+          required: true
+          schema:
+            type: string
+            example: "07-2025"
+        - in: query
+          name: end
+          required: true
+          schema:
+            type: string
+            example: "12-2025"
+        - in: query
+          name: user_id
+          schema:
+            type: string
+        - in: query
+          name: service_name
+          schema:
+            type: string
+      responses:
+        '200':
+          description: ok
+components:
+  schemas:
+    SubscriptionCreate:
+      type: object
+      properties:
+        service_name:
+          type: string
+        price:
+          type: integer
+        user_id:
+          type: string
+        start_date:
+          type: string
+          example: "07-2025"
+        end_date:
+          type: string
